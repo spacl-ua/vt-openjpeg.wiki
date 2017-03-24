@@ -1,9 +1,9 @@
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/lighthouse.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/monarch.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/sailing2.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/womanhat.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/parrots.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/lighthouse.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/monarch.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/sailing2.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/womanhat.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/parrots.bmp.jp2_zoom.png|Comparison]]<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 __Uncompressed__&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__Visually-optimized__ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 __MSE-optimized__<br />
@@ -24,9 +24,9 @@ The VT-based JPEG 2000 encoder is described in Reference[1,4], and the VT measur
 #Installation
 ## Download the source code
 There are two ways of downloading the latest version of the vt-openjpeg project
-* Download the zip file at https://github.com/yzlinaz/vt-openjpeg/archive/master.zip 
+* Download the zip file at https://github.com/spacl-ua/vt-openjpeg/archive/master.zip 
 * Git clone with a git client:
-	```git clone  https://github.com/yzlinaz/vt-openjpeg.git```
+	```git clone  https://github.com/spacl-ua/vt-openjpeg.git```
 
 ## Build and Installation
 The easiest way of building the project is to use the cmake & make system provided by the original Openjpeg project, i.e. at the current folder type
@@ -40,19 +40,19 @@ The compressor and decompressor are created at
  `bin/opj_compress` (compressor)
  `bin/opj_decompress` (decompressor)
 
-More build and installation options (e.g. Using third-party library for TIFF/PNG format) can be achieved by following the instruction provided in [INSTALL](https://github.com/yzlinaz/vt-openjpeg/blob/master/INSTALL)
+More build and installation options (e.g. Using third-party library for TIFF/PNG format) can be achieved by following the instruction provided in [INSTALL](https://github.com/spacl-ua/vt-openjpeg/blob/master/INSTALL)
 
 #Quick Manual
 
 The easiest way of invoking the encoder is by providing all the visual thresholds (VT) through a tab-delimited text file.
 
-For example, given the sample VT file at [data/monitorA_VT1.txt](https://github.com/yzlinaz/vt-openjpeg/blob/master/data/monitorA_VT1.txt), simply usethe following command:
+For example, given the sample VT file at [data/monitorA_VT1.txt](https://github.com/spacl-ua/vt-openjpeg/blob/master/data/monitorA_VT1.txt), simply usethe following command:
 
 ```
 	opj_compress -i test.bmp -o test.jp2 -I -vt data/monitorA_VT1.txt
 ```
 
-For more advanced usage please refer to the [Usage](https://github.com/yzlinaz/vt-openjpeg/wiki/Usage) page.
+For more advanced usage please refer to the [Usage](https://github.com/spacl-ua/vt-openjpeg/wiki/Usage) page.
 
 
 #Details on folders hierarchy:

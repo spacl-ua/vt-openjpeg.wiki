@@ -1,9 +1,9 @@
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/lighthouse.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/monarch.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/sailing2.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/womanhat.bmp.jp2_zoom.png|Comparison]]<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/spacl-ua/vt-openjpeg/blob/master/vt_tests/examples/parrots.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/lighthouse.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/monarch.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/sailing2.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/womanhat.bmp.jp2_zoom.png|Comparison]]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/yzlinaz/vt-openjpeg/blob/master/vt_tests/examples/parrots.bmp.jp2_zoom.png|Comparison]]<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 __Uncompressed__&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__Visually-optimized__ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 __MSE-optimized__<br />
@@ -24,9 +24,9 @@ The VT-based JPEG 2000 encoder is described in Reference[1,4], and the VT measur
 #Installation
 ## Download the source code
 There are two ways of downloading the latest version of the vt-openjpeg project
-* Download the zip file at https://github.com/spacl-ua/vt-openjpeg/archive/master.zip 
+* Download the zip file at https://github.com/yzlinaz/vt-openjpeg/archive/master.zip 
 * Git clone with a git client:
-	```git clone  https://github.com/spacl-ua/vt-openjpeg.git```
+	```git clone  https://github.com/yzlinaz/vt-openjpeg.git```
 
 ## Build and Installation
 The easiest way of building the project is to use the cmake & make system provided by the original Openjpeg project, i.e. at the current folder type
@@ -40,48 +40,19 @@ The compressor and decompressor are created at
  `bin/opj_compress` (compressor)
  `bin/opj_decompress` (decompressor)
 
-More build and installation options (e.g. Using third-party library for TIFF/PNG format) can be achieved by following the instruction provided in [INSTALL](https://github.com/spacl-ua/vt-openjpeg/blob/master/INSTALL)
+More build and installation options (e.g. Using third-party library for TIFF/PNG format) can be achieved by following the instruction provided in [INSTALL](https://github.com/yzlinaz/vt-openjpeg/blob/master/INSTALL)   
 
-#Quick Manual
-
-The easiest way of invoking the encoder is by providing all the visual thresholds (VT) through a tab-delimited text file.
-
-For example, given the sample VT file at [data/monitorA_VT1.txt](https://github.com/spacl-ua/vt-openjpeg/blob/master/data/monitorA_VT1.txt), simply usethe following command:
+# Quick Manual
+The most simple way of running the encoder is by specifiying a desired visual quality, i.e. a single-number JND value.
+For example to encode an image at JND 1 (commonly refered as perceptually lossless), simply use the following command:
 
 ```
-	opj_compress -i test.bmp -o test.jp2 -I -vt data/monitorA_VT1.txt
+opj_compress -i test.bmp -o test.jp2 -I -JND 1 -monitor ../data/asus-pa328q.txt
 ```
 
-For more advanced usage please refer to the [Usage](https://github.com/spacl-ua/vt-openjpeg/wiki/Usage) page.
+In the above example, the monitor parameter is set in ../data/asus-pa328q.txt.
+For more advanced usage please refer to the [Usage](https://github.com/yzlinaz/vt-openjpeg/wiki/Usage) page.
 
-
-#Details on folders hierarchy:
-
-* src(__symobol "+" denotes the particular folder has been modified from the original OpenJpeg implementation to enable VT-optimized encoding__)
-  * lib
-    * __openjp2(+)__: contains the sources of the openjp2 library (Part 1 & 2), which contains modification for VT-optimized encoder.
-    * openjpwl: contains the additional sources if you want to build a JPWL-flavoured library.
-    * openjpip: complete client-server architecture for remote browsing of jpeg 2000 images.
-    * openjp3d: JP3D implementation
-    * openmj2: MJ2 implementation
-  * bin: contains all applications that use the openjpeg library
-    * common: common files to all applications
-    * __jp2(+)__: a basic codec, which is able to encode/decode  VT-optimized codestream besides the original OpenJPEG codec functionality
-    * mj2: motion jpeg 2000 executables
-    * jpip: OpenJPIP applications (server and dec server)
-      * java: a Java client viewer for JPIP
-    * jp3d: JP3D applications
-      * tcltk: a test tool for JP3D
-    * wx
-      * OPJViewer: gui for displaying j2k files (based on wxWidget)
-* __matlab(+)__: contains the matlab toolbox for VT measurement
-* __vt_tests(+)__: contains shell script example that illustrates interface of the encoder. 
-* __data(+)__: contains example VT measurement data. 
-* wrapping
-  * java: java jni to use openjpeg in a java program
-* thirdparty: thirdparty libraries used by some applications. These libraries will be built only if there are not found on the system. Note that libopenjpeg itself does not have any dependency.
-* doc: doxygen documentation setup file and man pages
-* cmake: cmake related files
 
 
 # Reference:
